@@ -107,11 +107,10 @@ if __name__ == "__main__":
     B = 8
     max_new_tokens = 8
     # settings to match vLLM (see benchmark_vllm.py)
-    paged_attn_max_batch_size = 256  # match vLLM max_num_seqs=256
-    max_seq_length = 2048
-    max_input_length = 1024
-    token_allocation = 45_360  # 50% memory usage, this number is derived by running uv run benchmark_vllm.py and checking the logs (on a 3090)
-    token_allocation = 140_432  # 90% memory usage, this number is derived by running uv run benchmark_vllm.py and checking the logs (on a 3090)
+    paged_attn_max_batch_size = 64  # reduced from 256 to 64 for memory safety
+    max_seq_length = 1024  # keep at 2^10, good balance
+    max_input_length = 512  # reduced from 1024 to 512 for memory efficiency
+    token_allocation = 30_000  # reduced from 140_432 to 30_000 for safer memory usage
 
     prefill_length_limit = 1024 * 8  # helps control peak memory usage for prefill
 
